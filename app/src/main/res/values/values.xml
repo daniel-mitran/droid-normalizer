@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Droid Normalizer</string>
+    <color name="icon_bg">#12343B</color>
+    <style name="Theme.DroidNormalizer" parent="android:Theme.Material.NoActionBar" />
+</resources>
