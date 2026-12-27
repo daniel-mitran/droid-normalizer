@@ -23,7 +23,7 @@ def tap(rx,wait=40):
 def ls(f): return subprocess.run(['ffmpeg','-nostats','-i',f,'-map','0:a','-af','ebur128=peak=true:framelog=quiet','-f','null','-'],capture_output=True,text=True).stderr
 def lufs(f): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',ls(f))[-1])
 D='/sdcard/Music/test'; U='content://com.android.externalstorage.documents/tree/primary%3AMusic%2Ftest'
-print(sh('install','-r','app-release.apk')); sh('root'); time.sleep(4); sh('wait-for-device')
+print(sh('install','-r','app-release.apk')); sh('root'); time.sleep(4); sh('wait-for-device'); sh('shell','settings put global hide_error_dialogs 1'); sh('shell','am force-stop com.google.android.apps.nexuslauncher'); time.sleep(30); [tap('Wait|Close app') for _ in range(3) if any('responding' in t for t in texts())]
 os.makedirs('in/sub',exist_ok=True)
 def mk(f,vol,br,d=30): subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',f"aevalsrc='0.2*sin(300*2*PI*t)+0.1*random(0)|0.2*sin(410*2*PI*t)':d={d}:s=44100",'-af',f'volume={vol}dB','-metadata','title=Țară','-b:a',br,f],check=True)
 mk('in/a încet.mp3',-15,'192k'); mk('in/b tare.mp3',6,'320k'); mk('in/sub/c.mp3',-8,'128k'); open('in/stricat.mp3','wb').write(b'junk'*3000); open('in/nota.txt','w').write('x')
