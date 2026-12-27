@@ -35,7 +35,7 @@ open('s.xml','w').write(f'<?xml version="1.0" encoding="utf-8"?><map><string nam
 sh('shell',f'mkdir -p /data/data/{P}/shared_prefs'); sh('push','s.xml',f'/data/data/{P}/shared_prefs/settings.xml')
 sh('shell',f'chown -R {own}:{own} /data/data/{P}/shared_prefs; restorecon -R /data/data/{P}')
 sh('shell',f'am start -W -n {P}/.MainActivity'); time.sleep(4); print(texts())
-tap('Schimbă|Alege'); shot('2_picker'); tap('use this folder'); tap('allow'); time.sleep(3); shot('3_list'); print(texts())
+tap('Schimbă|Alege'); tap('Music'); tap('test'); shot('2_picker'); tap('use this folder'); tap('allow'); time.sleep(3); shot('3_list'); print(texts())
 tap('Normalizează 4 fișiere'); shot('4_confirm'); tap('Suprascrie')
 if any(re.fullmatch('allow',t,re.I) for t in texts()): tap('allow')
 shot('5_run'); end=time.time()+240
